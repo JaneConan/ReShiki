@@ -1,4 +1,4 @@
-//! Unified molecular & periodic calculation input generator for ReShiki 3D Studio.
+//! Unified molecular & periodic calculation input generator for 式绘 3D Studio.
 //! Reuses `reshiki::qc_input::write` for Gaussian/ORCA/GAMESS/XYZ, enforces electron-parity
 //! validation, exports frozen atom constraints (Gaussian `-1`, ORCA `%geom Constraints`,
 //! VASP `Selective dynamics`), wraps Direct coordinates except for NEB paths,
@@ -558,7 +558,7 @@ pub(super) fn generate_neb_files(
                 format!("Opt=({qst},CalcFC) Freq")
             };
             let mut text = format!(
-                "%nprocshared={}\n%mem={}GB\n%chk={stem}_{qst}.chk\n#p {method}/{basis} {opt_clause}{extra}\n\nReactant — ReShiki 3D Studio\n\n{charge} {mult}\n{}\nProduct — ReShiki 3D Studio\n\n{charge} {mult}\n{}",
+                "%nprocshared={}\n%mem={}GB\n%chk={stem}_{qst}.chk\n#p {method}/{basis} {opt_clause}{extra}\n\nReactant — 式绘 3D Studio\n\n{charge} {mult}\n{}\nProduct — 式绘 3D Studio\n\n{charge} {mult}\n{}",
                 input.cores,
                 input.memory_gb,
                 write_gaussian_block(&r_coords),
@@ -566,7 +566,7 @@ pub(super) fn generate_neb_files(
             );
             if let Some(ts) = ts_guess.filter(|g| g.len() == reactant.atoms.len()) {
                 text.push_str(&format!(
-                    "\nTS Guess — ReShiki 3D Studio\n\n{charge} {mult}\n{}",
+                    "\nTS Guess — 式绘 3D Studio\n\n{charge} {mult}\n{}",
                     write_gaussian_block(ts)
                 ));
             }
@@ -601,13 +601,13 @@ pub(super) fn generate_neb_files(
                 input.cores
             );
             let mut files = Vec::new();
-            let mut prod_xyz = format!("{}\nProduct — ReShiki 3D Studio\n", reactant.atoms.len());
+            let mut prod_xyz = format!("{}\nProduct — 式绘 3D Studio\n", reactant.atoms.len());
             prod_xyz.push_str(&write_block(&p_coords));
 
             if let Some(ts) = ts_guess.filter(|g| g.len() == reactant.atoms.len()) {
                 inp.push_str(&format!("  NEB_TS_XYZFile \"{stem}_ts_guess.xyz\"\n"));
                 let mut ts_xyz =
-                    format!("{}\nTS Guess — ReShiki 3D Studio\n", reactant.atoms.len());
+                    format!("{}\nTS Guess — 式绘 3D Studio\n", reactant.atoms.len());
                 ts_xyz.push_str(&write_block(ts));
                 files.push(GeneratedFile::new(format!("{stem}_ts_guess.xyz"), ts_xyz));
             }
@@ -762,19 +762,19 @@ pub(super) fn generate_neb_files(
         }
         InputFormat::Gamess | InputFormat::Xyz | InputFormat::AseMlip | InputFormat::ExtXyz => {
             let mut xyz = format!(
-                "{}\nReactant — ReShiki 3D Studio\n{}",
+                "{}\nReactant — 式绘 3D Studio\n{}",
                 reactant.atoms.len(),
                 write_block(&r_coords)
             );
             if let Some(ts) = ts_guess.filter(|g| g.len() == reactant.atoms.len()) {
                 xyz.push_str(&format!(
-                    "{}\nTS Guess — ReShiki 3D Studio\n{}",
+                    "{}\nTS Guess — 式绘 3D Studio\n{}",
                     reactant.atoms.len(),
                     write_block(ts)
                 ));
             }
             xyz.push_str(&format!(
-                "{}\nProduct — ReShiki 3D Studio\n{}",
+                "{}\nProduct — 式绘 3D Studio\n{}",
                 reactant.atoms.len(),
                 write_block(&p_coords)
             ));
@@ -945,7 +945,7 @@ fn generate_qc_input(
         multiplicity,
         cores: input.cores,
         memory_gb: input.memory_gb,
-        title: format!("{} - ReShiki 3D Studio", structure.name),
+        title: format!("{} - 式绘 3D Studio", structure.name),
         extra,
         solvation: input.solvation,
         irc_points: 30,
@@ -958,7 +958,7 @@ fn generate_qc_input(
         product: None,
         result: None,
     };
-    let mut out = qc_input::write(&settings, &geometry, stem, "ReShiki 3D Studio")
+    let mut out = qc_input::write(&settings, &geometry, stem, "式绘 3D Studio")
         .map_err(|e| e.to_string())?;
 
     let mut main_text = out.main.text;
@@ -1349,7 +1349,7 @@ fn vasp_poscar(
 ) -> Result<String, String> {
     let any_frozen = structure.frozen_count() > 0;
     let mut poscar = String::new();
-    let _ = writeln!(poscar, "{} - ReShiki 3D Studio", structure.name);
+    let _ = writeln!(poscar, "{} - 式绘 3D Studio", structure.name);
     let _ = writeln!(poscar, "1.000000");
     for v in cell.vectors {
         let _ = writeln!(poscar, " {:14.10} {:14.10} {:14.10}", v[0], v[1], v[2]);
@@ -1404,7 +1404,7 @@ fn generate_vasp_bundle(
     let encut = input.parsed_encut();
     let mut incar = String::new();
     let _ = writeln!(incar, "# POTCAR order: {}", elements.join(" -> "));
-    let _ = writeln!(incar, "SYSTEM = {} (ReShiki 3D Studio)", structure.name);
+    let _ = writeln!(incar, "SYSTEM = {} (式绘 3D Studio)", structure.name);
     let _ = writeln!(incar, "ENCUT  = {encut}");
     let _ = writeln!(incar, "PREC   = Accurate");
     let _ = writeln!(incar, "EDIFF  = 1E-6");

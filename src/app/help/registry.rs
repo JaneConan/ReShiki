@@ -278,7 +278,7 @@ pub(crate) fn entries() -> Vec<Entry> {
         entry(
             label(Message::Copy(false)),
             "Copy",
-            "Copy the selection for ReShiki, ChemDraw, Office and image apps",
+            "Copy the selection for 式绘, ChemDraw, Office and image apps",
             Selection,
             &["clipboard", "duplicate"],
         ),

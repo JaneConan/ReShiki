@@ -409,7 +409,7 @@ impl App {
                 return Task::perform(
                     async {
                         let filter = (
-                            "ReShiki pieces",
+                            "式绘 器件",
                             &[library::PIECE_EXTENSION, library::COLLECTION_EXTENSION][..],
                         );
                         let files = super::files::pick(

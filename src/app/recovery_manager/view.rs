@@ -98,9 +98,9 @@ impl App {
         if newer > 0 {
             let mut update = row![
                 text(if newer == 1 {
-                    "1 draft from a newer version. Update ReShiki to restore it.".into()
+                    "1 draft from a newer version. Update 式绘 to restore it.".into()
                 } else {
-                    format!("{newer} drafts from a newer version. Update ReShiki to restore them.")
+                    format!("{newer} drafts from a newer version. Update 式绘 to restore them.")
                 })
                 .size(13)
                 .width(Length::Fill),

@@ -196,7 +196,16 @@ impl State {
             "aarch64" => "arm64",
             architecture => architecture,
         };
-        format!("ReShiki {version} ({installed}, {platform} {architecture})")
+        let name = if cfg!(target_arch = "wasm32") {
+            "式绘 1.0.0"
+        } else {
+            "ReShiki"
+        };
+        if cfg!(target_arch = "wasm32") {
+            format!("{name} ({installed}, {platform} {architecture})")
+        } else {
+            format!("{name} {version} ({installed}, {platform} {architecture})")
+        }
     }
     pub fn subscription(&self) -> Subscription<Message> {
         Subscription::batch([
@@ -575,11 +584,15 @@ impl App {
                     text(if state.version_copied {
                         "Copied".into()
                     } else {
-                        format!(
-                            "Version {} · {}",
-                            updates::CURRENT_VERSION,
-                            State::installed_channel()
-                        )
+                        if cfg!(target_arch = "wasm32") {
+                            format!("式绘 1.0.0 · {}", State::installed_channel())
+                        } else {
+                            format!(
+                                "Version {} · {}",
+                                updates::CURRENT_VERSION,
+                                State::installed_channel()
+                            )
+                        }
                     })
                     .size(12),
                 )

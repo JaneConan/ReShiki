@@ -463,7 +463,7 @@ pub(super) async fn refresh_recovery_owners() -> Result<(), String> {
     let session = browser::session().ok_or("Browser storage is unavailable")?;
     let open = open_sessions(&window, &session, false).await;
     browser::set_open_sessions(open.clone());
-    open.ok_or("Could not verify which ReShiki pages are open; no recovery drafts were deleted")?;
+    open.ok_or("Could not verify which 式绘 pages are open; no recovery drafts were deleted")?;
     Ok(())
 }
 
@@ -477,7 +477,7 @@ async fn discard_verified(
     for candidate in candidates {
         if !candidate.available() {
             return Err(
-                "A recovery draft belongs to an open ReShiki page; no drafts were deleted".into(),
+                "A recovery draft belongs to an open 式绘 page; no drafts were deleted".into(),
             );
         }
         let key = browser::key(&candidate.path)
@@ -492,7 +492,7 @@ async fn discard_verified(
             || snapshot.source != candidate.snapshot.source
             || snapshot.document != candidate.snapshot.document
         {
-            return Err("A recovery draft changed; reload ReShiki to review it again".into());
+            return Err("A recovery draft changed; reload 式绘 to review it again".into());
         }
         copies.push((candidate.path.clone(), key, bytes));
     }

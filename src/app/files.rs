@@ -65,7 +65,7 @@ pub(super) const SAVE_AS: &str = if cfg!(target_arch = "wasm32") {
 
 /// The formats Save as offers, by extension and native picker label.
 pub(super) const SAVE_FORMATS: [(&str, &str); 4] = [
-    (reshiki::compatibility::NATIVE_EXTENSION, "ReShiki (.rsk)"),
+    (reshiki::compatibility::NATIVE_EXTENSION, "式绘 (.rsk)"),
     ("cdxml", "ChemDraw (.cdxml)"),
     ("cdx", "ChemDraw (.cdx)"),
     ("mol", "MOL (.mol)"),
@@ -294,9 +294,9 @@ async fn save_path_in(
             None => dialog,
         };
         let dialog = if extension == reshiki::compatibility::NATIVE_EXTENSION {
-            dialog.add_filter("ReShiki drawing", reshiki::compatibility::NATIVE_EXTENSIONS)
+            dialog.add_filter("式绘 绘图", reshiki::compatibility::NATIVE_EXTENSIONS)
         } else if extension == "rsk3d" {
-            dialog.add_filter("ReShiki 3D Studio", &["rsk3d", "rsk3d.json"])
+            dialog.add_filter("式绘 3D Studio", &["rsk3d", "rsk3d.json"])
         } else {
             dialog.add_filter(extension, &[extension])
         };

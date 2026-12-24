@@ -137,7 +137,7 @@ impl State {
     }
 }
 pub(super) async fn pick_import() -> Result<Option<ThemeFile>, String> {
-    let filter = ("ReShiki theme", &["reshiki-theme", "json"][..]);
+    let filter = ("式绘 主题", &["reshiki-theme", "json"][..]);
     let Some(file) = super::files::pick("Import color theme", Some(filter), false, |_| {
         theme_files::LIMIT as u64
     })

@@ -174,7 +174,7 @@ impl App {
             || self.numbering_open()
             || (self.gif_export.is_some() && id == self.tab.id)
         {
-            return Some("A dialog is open in ReShiki");
+            return Some("A dialog is open in 式绘");
         }
         if self.file_io.saving && self.file_io.saving_tab == Some(id) {
             return Some("式绘 is saving the drawing");
@@ -187,7 +187,7 @@ impl App {
                 || self.style_menu.is_some()
                 || self.context_menu.is_some())
         {
-            return Some("The drawing is being edited in ReShiki");
+            return Some("The drawing is being edited in 式绘");
         }
         if self.tabs.opening.iter().any(|(tab, _)| *tab == id) {
             return Some("The drawing is still opening");
@@ -210,7 +210,7 @@ impl App {
             // The first click of a two-click placement.
             || tab.arrows.source().is_some()
             || tab.connect.is_some();
-        gesture.then_some("The drawing is being edited in ReShiki")
+        gesture.then_some("The drawing is being edited in 式绘")
     }
 
     /// Join admission precedes hue/text commits and preview cancellation.

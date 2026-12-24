@@ -120,7 +120,7 @@ pub(super) fn spans(keys: &str) -> Vec<iced::widget::text::Span<'static>> {
         let run = iced::widget::span(rest[..end].to_owned());
         spans.push(if symbols {
             run.font(iced::Font::with_name(if cfg!(target_arch = "wasm32") {
-                "ReShiki Keys"
+                "式绘 快捷键"
             } else {
                 "Lucida Grande"
             }))

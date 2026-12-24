@@ -588,9 +588,9 @@ impl App {
             return None;
         }
         Some(match self.star_login() {
-            Some(login) => ("Star ReShiki on GitHub", format!("As @{login}")),
+            Some(login) => ("在 GitHub 为式绘点星", format!("As @{login}")),
             None => (
-                "Star ReShiki on GitHub ↗",
+                "在 GitHub 为式绘点星 ↗",
                 "Opens GitHub in your browser".into(),
             ),
         })

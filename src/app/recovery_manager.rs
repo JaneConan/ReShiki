@@ -25,7 +25,7 @@ pub enum Action {
     ConfirmDiscard,
     Close,
     DismissReceipt,
-    /// Show the folder that holds the drafts a newer ReShiki made.
+    /// Show the folder that holds the drafts a newer 式绘 made.
     #[cfg(not(target_arch = "wasm32"))]
     OpenFolder,
     Discovered(u64, Result<Found, String>),
@@ -93,7 +93,7 @@ pub(super) struct State {
     dismissed: bool,
     failure: Option<String>,
     restored: Option<String>,
-    /// Abandoned drafts made with a newer ReShiki, which cannot be offered.
+    /// Abandoned drafts made with a newer 式绘, which cannot be offered.
     pub(super) newer: usize,
 }
 
@@ -207,7 +207,7 @@ impl App {
         }
         #[cfg(target_arch = "wasm32")]
         if !reshiki::storage::browser::owners_verified() {
-            self.status = "Could not check open ReShiki pages · Drafts kept · Try again".into();
+            self.status = "Could not check open 式绘 pages · Drafts kept · Try again".into();
             self.error = true;
             return Task::none();
         }
@@ -348,7 +348,7 @@ impl App {
                 Ok(()) => self.recovery_action(*then),
                 Err(error) => {
                     self.status =
-                        format!("Could not verify open ReShiki pages · {error} · Try again");
+                        format!("Could not verify open 式绘 pages · {error} · Try again");
                     self.error = true;
                     self.recovery_manager.failure = Some(self.status.clone());
                     Task::none()
@@ -408,7 +408,7 @@ impl App {
             let serial = self.recovery_manager.serial;
             self.recovery_manager.pending = Some(serial);
             self.recovery_manager.failure = None;
-            self.status = "Checking open ReShiki pages…".into();
+            self.status = "Checking open 式绘 pages…".into();
             self.error = false;
             return Task::perform(crate::web::refresh_recovery_owners(), move |result| {
                 Message::Recovery(Action::OwnersReady(
