@@ -197,7 +197,7 @@ impl State {
             architecture => architecture,
         };
         let name = if cfg!(target_arch = "wasm32") {
-            "式绘 1.0.0"
+            "式绘 1.0.1"
         } else {
             "ReShiki"
         };
@@ -585,7 +585,7 @@ impl App {
                         "Copied".into()
                     } else {
                         if cfg!(target_arch = "wasm32") {
-                            format!("式绘 1.0.0 · {}", State::installed_channel())
+                            format!("式绘 1.0.1 · {}", State::installed_channel())
                         } else {
                             format!(
                                 "Version {} · {}",
@@ -635,7 +635,7 @@ impl App {
         let panel = if cfg!(target_arch = "wasm32") {
             column![
                 header,
-                text("式绘 1.0.0 · 化学结构与反应机理绘图，完全离线运行").size(14),
+                text("式绘 1.0.1 · 化学结构与反应机理绘图，完全离线运行").size(14),
                 text("开源协议：MIT OR Apache-2.0（基于开源项目 ReShiki 构建）").size(13),
                 row![license, website].spacing(4),
             ]
