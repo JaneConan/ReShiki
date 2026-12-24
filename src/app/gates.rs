@@ -157,11 +157,11 @@ impl App {
     #[cfg(not(target_arch = "wasm32"))]
     pub(super) fn agent_busy(&self, id: super::document_tab::TabId) -> Option<&'static str> {
         if self.exit.frozen() || self.updates.restarting {
-            return Some("ReShiki is closing");
+            return Some("式绘 is closing");
         }
         #[cfg(any(windows, target_os = "linux"))]
         if self.desktop.opening {
-            return Some("ReShiki is opening drawings");
+            return Some("式绘 is opening drawings");
         }
         if self.pending.is_some()
             || self.prompt.is_some()
@@ -177,7 +177,7 @@ impl App {
             return Some("A dialog is open in ReShiki");
         }
         if self.file_io.saving && self.file_io.saving_tab == Some(id) {
-            return Some("ReShiki is saving the drawing");
+            return Some("式绘 is saving the drawing");
         }
         // Front-tab interactions: a pointer gesture, the color popover (whose
         // hue session recolors the drawing until Done or Cancel) and a context

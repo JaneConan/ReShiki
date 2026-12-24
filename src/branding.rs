@@ -25,7 +25,7 @@ pub fn wordmark<'a, Message: 'a>(size: f32) -> Element<'a, Message> {
         brand = brand.push(image(handle.clone()).width(size * 1.5).height(size * 1.5));
     }
     brand
-        .push(text("ReShiki").size(size))
+        .push(text("式绘").size(size))
         .spacing(4)
         .align_y(Alignment::Center)
         .into()

@@ -930,7 +930,7 @@ impl App {
     pub fn title(&self) -> String {
         if self.tab.studio3d.is_some() {
             let dot = if self.tab.shown_dirty() { " •" } else { "" };
-            return format!("{}{dot} — ReShiki 3D", self.document_name());
+            return format!("{}{dot} — 式绘 3D", self.document_name());
         }
         #[cfg(not(target_arch = "wasm32"))]
         let repo = self.github_title();
@@ -2125,8 +2125,8 @@ impl App {
 fn window_title(name: &str, repo: Option<String>, dirty: bool) -> String {
     let dirty = if dirty { " •" } else { "" };
     match repo {
-        Some(repo) => format!("{name}{dirty} — {repo} — ReShiki"),
-        None => format!("{name}{dirty} — ReShiki"),
+        Some(repo) => format!("{name}{dirty} — {repo} — 式绘"),
+        None => format!("{name}{dirty} — 式绘"),
     }
 }
 
