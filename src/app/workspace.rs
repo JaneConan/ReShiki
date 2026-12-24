@@ -819,9 +819,9 @@ impl App {
                 reshiki::accessibility::button(
                     "header-about",
                     if browser {
-                        "About ReShiki"
+                        "关于式绘"
                     } else {
-                        "About ReShiki; check for updates"
+                        "关于式绘；检查更新"
                     },
                     crate::branding::wordmark(21.0)
                 )
@@ -829,9 +829,9 @@ impl App {
                 .style(button::text)
                 .on_press(Message::Updates(super::updates::Action::Show(true))),
                 if browser {
-                    "About ReShiki"
+                    "关于式绘"
                 } else {
-                    "About ReShiki · Check for updates"
+                    "关于式绘 · 检查更新"
                 },
                 tooltip::Position::Bottom
             ),
@@ -2802,7 +2802,7 @@ impl App {
                     hover_hint(create, source, tooltip::Position::Bottom),
                     hover_hint(
                         import,
-                        "Choose ReShiki drawings, ChemDraw files or template libraries",
+                        "选择式绘结构图、ChemDraw 文件或模板库",
                         tooltip::Position::Bottom
                     )
                 ]

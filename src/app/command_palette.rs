@@ -1332,8 +1332,8 @@ impl App {
                     .width(Length::Fill),
                 reshiki::accessibility::button(
                     "help-about",
-                    "About ReShiki",
-                    text("About").size(12)
+                    "关于式绘",
+                    text("关于").size(12)
                 )
                 .on_press(Message::Updates(super::updates::Action::Show(true)))
                 .style(control(false)),

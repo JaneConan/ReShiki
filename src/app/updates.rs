@@ -570,7 +570,7 @@ impl App {
                     if state.version_copied {
                         "Version copied"
                     } else {
-                        "Copy ReShiki version"
+                        "复制式绘版本"
                     },
                     text(if state.version_copied {
                         "Copied".into()
@@ -606,21 +606,25 @@ impl App {
             "Website ↗",
             Action::OpenAboutLink("https://reshiki.com/"),
         );
-        let license = link(
-            "updates-license",
-            "License",
-            Action::OpenAboutLink("https://github.com/Ameyanagi/ReShiki/blob/main/LICENSE"),
-        );
+        let license = if cfg!(target_arch = "wasm32") {
+            link(
+                "updates-license",
+                "开源许可 ↗",
+                Action::OpenAboutLink("https://github.com/Ameyanagi/ReShiki/blob/main/LICENSE"),
+            )
+        } else {
+            link(
+                "updates-license",
+                "License",
+                Action::OpenAboutLink("https://github.com/Ameyanagi/ReShiki/blob/main/LICENSE"),
+            )
+        };
         let panel = if cfg!(target_arch = "wasm32") {
             column![
                 header,
-                text("The browser editor updates with the page that hosts it.").size(14),
-                row![
-                    link("updates-notes", "Get the desktop app ↗", Action::Download),
-                    website,
-                    license
-                ]
-                .spacing(4),
+                text("式绘 1.0.0 · 化学结构与反应机理绘图，完全离线运行").size(14),
+                text("开源协议：MIT OR Apache-2.0（基于开源项目 ReShiki 构建）").size(13),
+                row![license, website].spacing(4),
             ]
         } else {
             let pending = state.checking || state.installing || state.restarting;

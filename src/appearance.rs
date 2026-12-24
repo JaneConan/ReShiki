@@ -541,7 +541,7 @@ impl Settings {
 pub fn theme(dark: bool) -> Theme {
     if dark {
         return Theme::custom(
-            "ReShiki Dark",
+            "式绘 深色",
             iced::theme::Palette {
                 background: Color::from_rgb8(20, 23, 28),
                 text: Color::from_rgb8(231, 236, 241),
@@ -553,7 +553,7 @@ pub fn theme(dark: bool) -> Theme {
         );
     }
     Theme::custom(
-        "ReShiki",
+        "式绘 浅色",
         iced::theme::Palette {
             background: Color::from_rgb8(239, 241, 244),
             text: Color::from_rgb8(37, 43, 51),

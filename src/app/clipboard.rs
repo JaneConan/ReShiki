@@ -614,11 +614,11 @@ impl App {
         } else if cfg!(windows) && outcome.external_editable {
             "Copied editable drawing · use Copy Image for a picture"
         } else if cfg!(windows) {
-            "Copied · editable in ReShiki; use Copy Image for other apps"
+            "已复制 · 可在式绘中编辑；其他应用请用「复制为图片」"
         } else if outcome.external_editable {
             "Editable drawing and images copied"
         } else {
-            "Copied · editable in ReShiki; picture in other apps"
+            "已复制 · 可在式绘中编辑；其他应用收到图片"
         };
         self.status = if outcome.notices.is_empty() {
             action.to_owned()

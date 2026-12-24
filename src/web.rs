@@ -197,7 +197,7 @@ pub async fn mount(
     const TARGET: &str = "reshiki-editor-canvas";
     if HOST.with_borrow(|host| host.mounted) {
         return Err(js(
-            "ReShiki is already mounted on this page; use an iframe for another editor",
+            "式绘已在此页面挂载；如需另一个编辑器请使用 iframe",
         ));
     }
     // Read the drawing first, so data that cannot be read leaves the page free
@@ -1284,7 +1284,7 @@ pub(crate) fn update(app: &mut App, message: Message) -> Task<Message> {
         {
             let _ = canvas.style().set_property("touch-action", "none");
             let _ = canvas.set_attribute("role", "application");
-            let _ = canvas.set_attribute("aria-label", "ReShiki molecular drawing editor");
+            let _ = canvas.set_attribute("aria-label", "式绘 分子结构绘图编辑器");
             if let Some(status) = &host.live_status {
                 let _ = canvas.set_attribute("aria-describedby", &status.id());
             }

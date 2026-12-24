@@ -15,7 +15,7 @@ export function embed(element, options = {}) {
   // A frame on another origin needs these to copy and paste.
   frame.allow = "clipboard-read; clipboard-write";
   frame.src = frameUrl.href;
-  frame.title = options.title ?? "ReShiki editor";
+  frame.title = options.title ?? "式绘 编辑器";
   frame.style.cssText = "display: block; width: 100%; height: 100%; border: 0";
   const pending = new Map();
   let next = 0;
